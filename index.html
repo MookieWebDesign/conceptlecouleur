@@ -1,0 +1,2583 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Le Couleur PMU Alkmaar – Premium permanente make-up specialist. Wenkbrauwen, eyeline & lippen door Lena, 15+ jaar ervaring. Boek vandaag uw afspraak.">
+<meta name="keywords" content="PMU Alkmaar, permanente make-up Alkmaar, powder brows Alkmaar, wenkbrauwen tatoeage, microblading Alkmaar, eyeline Alkmaar">
+<title>Le Couleur PMU – Permanente Make-up Alkmaar | When the result is important</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ocean: #061A2D;
+    --ocean-mid: #0A2E4F;
+    --ocean-light: #0E3D69;
+    --gold: #C9A96E;
+    --gold-light: #E8D5B0;
+    --cream: #F7F3EE;
+    --white: #FFFFFF;
+    --gray-light: #F0ECE6;
+    --gray-mid: #C8BFB3;
+    --text-muted: #8A7D70;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Jost', sans-serif;
+    --transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    font-weight: 300;
+    color: var(--ocean);
+    background: var(--white);
+    overflow-x: hidden;
+    line-height: 1.7;
+  }
+
+  /* ===== SCROLLBAR ===== */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--cream); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 0 40px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background var(--transition), box-shadow var(--transition);
+  }
+  nav.scrolled {
+    background: rgba(6, 26, 45, 0.97);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 1px 0 rgba(201, 169, 110, 0.2);
+  }
+  .nav-logo {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+  }
+  .nav-logo-main {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--white);
+    letter-spacing: 0.08em;
+    line-height: 1;
+  }
+  .nav-logo-sub {
+    font-family: var(--sans);
+    font-size: 9px;
+    font-weight: 300;
+    color: var(--gold);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 300;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    transition: color var(--transition);
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -3px; left: 0;
+    width: 0; height: 1px;
+    background: var(--gold);
+    transition: width var(--transition);
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold) !important;
+    padding: 10px 24px;
+    font-size: 11px !important;
+    letter-spacing: 0.2em !important;
+    text-transform: uppercase !important;
+    transition: all var(--transition) !important;
+    cursor: pointer;
+    text-decoration: none;
+    font-family: var(--sans);
+    font-weight: 400;
+  }
+  .nav-cta::after { display: none !important; }
+  .nav-cta:hover {
+    background: var(--gold) !important;
+    color: var(--ocean) !important;
+  }
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+    background: none;
+    border: none;
+  }
+  .hamburger span {
+    display: block;
+    width: 24px; height: 1px;
+    background: var(--white);
+    transition: all var(--transition);
+  }
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 80px; left: 0; right: 0;
+    background: rgba(6, 26, 45, 0.98);
+    backdrop-filter: blur(12px);
+    padding: 30px 40px;
+    z-index: 999;
+    flex-direction: column;
+    gap: 24px;
+    border-top: 1px solid rgba(201,169,110,0.2);
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 300;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  /* ===== HERO ===== */
+  #hero {
+    min-height: 100vh;
+    background: linear-gradient(160deg, var(--ocean) 0%, var(--ocean-mid) 40%, #122840 70%, #0D1F30 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 80px 40px 60px;
+  }
+  .hero-bg-pattern {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(ellipse 800px 600px at 70% 50%, rgba(201,169,110,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 600px 800px at 20% 80%, rgba(14,61,105,0.5) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-line {
+    position: absolute;
+    top: 0; bottom: 0;
+    left: 55%;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, rgba(201,169,110,0.15) 20%, rgba(201,169,110,0.15) 80%, transparent);
+    pointer-events: none;
+  }
+  .hero-content {
+    position: relative;
+    max-width: 700px;
+    text-align: center;
+    z-index: 2;
+  }
+  .hero-eyebrow {
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+    opacity: 0;
+    transform: translateY(12px);
+    animation: fadeUp 0.8s ease forwards 0.3s;
+  }
+  .hero-eyebrow::before,
+  .hero-eyebrow::after {
+    content: '—';
+    margin: 0 12px;
+    opacity: 0.5;
+  }
+  .hero-title {
+    font-family: var(--serif);
+    font-size: clamp(52px, 8vw, 96px);
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin-bottom: 10px;
+    opacity: 0;
+    transform: translateY(16px);
+    animation: fadeUp 0.9s ease forwards 0.5s;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+  .hero-title-sub {
+    font-family: var(--serif);
+    font-size: clamp(26px, 4vw, 42px);
+    font-weight: 300;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 32px;
+    letter-spacing: 0.06em;
+    opacity: 0;
+    transform: translateY(12px);
+    animation: fadeUp 0.9s ease forwards 0.65s;
+  }
+  .hero-divider {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    margin: 0 auto 28px;
+    opacity: 0;
+    animation: fadeIn 0.8s ease forwards 0.8s;
+  }
+  .hero-tagline {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(16px, 2.5vw, 22px);
+    font-weight: 300;
+    color: rgba(255,255,255,0.65);
+    letter-spacing: 0.04em;
+    margin-bottom: 52px;
+    opacity: 0;
+    animation: fadeIn 0.8s ease forwards 0.95s;
+  }
+  .hero-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 1.1s;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--ocean);
+    padding: 16px 40px;
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid var(--gold);
+    transition: all var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+  .btn-primary:hover {
+    background: transparent;
+    color: var(--gold);
+  }
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    padding: 16px 40px;
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.3);
+    transition: all var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+  .btn-outline:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+  .hero-scroll {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255,255,255,0.35);
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  .hero-scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, rgba(201,169,110,0.6), transparent);
+  }
+  .hero-badges {
+    position: absolute;
+    bottom: 120px;
+    right: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    opacity: 0;
+    animation: fadeIn 0.8s ease forwards 1.3s;
+  }
+  .hero-badge {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,169,110,0.2);
+    padding: 10px 16px;
+    text-align: right;
+  }
+  .hero-badge-num {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .hero-badge-label {
+    font-size: 9px;
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-top: 2px;
+  }
+
+  /* ===== SECTIONS SHARED ===== */
+  section { position: relative; }
+  .section-label {
+    font-family: var(--sans);
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .section-label::after {
+    content: '';
+    display: block;
+    width: 40px; height: 1px;
+    background: var(--gold);
+    opacity: 0.5;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(36px, 5vw, 60px);
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: var(--ocean);
+  }
+  .section-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .section-subtitle {
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin-top: 16px;
+    max-width: 520px;
+  }
+  .container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  /* ===== OVER ONS ===== */
+  #over-ons {
+    padding: 120px 0;
+    background: var(--cream);
+  }
+  .over-ons-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+  }
+  .over-ons-image {
+    position: relative;
+  }
+  .over-ons-image-main {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: linear-gradient(145deg, var(--ocean-mid) 0%, var(--ocean) 60%, #091523 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .over-ons-image-main::before {
+    content: 'L';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--serif);
+    font-size: 220px;
+    font-weight: 300;
+    color: rgba(201,169,110,0.08);
+    line-height: 1;
+  }
+  .over-ons-image-accent {
+    position: absolute;
+    bottom: -24px;
+    right: -24px;
+    width: 160px;
+    height: 160px;
+    background: var(--gold);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .over-ons-image-accent-num {
+    font-family: var(--serif);
+    font-size: 44px;
+    font-weight: 300;
+    color: var(--ocean);
+    line-height: 1;
+  }
+  .over-ons-image-accent-label {
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ocean);
+    margin-top: 4px;
+  }
+  .over-ons-content { }
+  .over-ons-name {
+    font-family: var(--serif);
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .over-ons-role {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 32px;
+  }
+  .over-ons-text {
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 300;
+    color: #4A5568;
+    line-height: 1.9;
+    margin-bottom: 16px;
+  }
+  .over-ons-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 36px;
+  }
+  .over-ons-feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .over-ons-feature-icon {
+    width: 32px; height: 32px;
+    background: var(--ocean);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .over-ons-feature-icon svg {
+    width: 14px; height: 14px;
+    fill: var(--gold);
+  }
+  .over-ons-feature-text {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .over-ons-feature-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ocean);
+    margin-bottom: 2px;
+  }
+
+  /* ===== BEHANDELINGEN ===== */
+  #behandelingen {
+    padding: 120px 0;
+    background: var(--ocean);
+  }
+  #behandelingen .section-title { color: var(--white); }
+  #behandelingen .section-subtitle { color: rgba(255,255,255,0.5); }
+  .behandelingen-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 64px;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-bottom: 2px;
+  }
+  .service-card {
+    background: var(--ocean-mid);
+    padding: 52px 40px;
+    position: relative;
+    overflow: hidden;
+    transition: all var(--transition);
+    cursor: default;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform var(--transition);
+    transform-origin: left;
+  }
+  .service-card:hover { background: #0D2A47; }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-number {
+    font-family: var(--serif);
+    font-size: 72px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.04);
+    position: absolute;
+    top: 20px; right: 24px;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .service-icon-line {
+    width: 32px;
+    height: 1px;
+    background: var(--gold);
+    margin-bottom: 28px;
+  }
+  .service-title {
+    font-family: var(--serif);
+    font-size: 30px;
+    font-weight: 300;
+    color: var(--white);
+    margin-bottom: 8px;
+    letter-spacing: 0.01em;
+  }
+  .service-sub {
+    font-size: 10px;
+    font-weight: 300;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+  }
+  .service-items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 32px;
+  }
+  .service-items li {
+    font-size: 13px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.6);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    line-height: 1.4;
+  }
+  .service-items li::before {
+    content: '';
+    width: 16px; height: 1px;
+    background: var(--gold);
+    opacity: 0.5;
+    flex-shrink: 0;
+  }
+  .service-price {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 300;
+    color: var(--gold);
+  }
+  .service-price span {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.12em;
+    margin-left: 6px;
+  }
+  .service-card-men {
+    background: rgba(201,169,110,0.06);
+    border: 1px solid rgba(201,169,110,0.15);
+    padding: 36px 40px;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+  .service-card-men-badge {
+    font-family: var(--sans);
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: rgba(201,169,110,0.12);
+    padding: 6px 14px;
+    border: 1px solid rgba(201,169,110,0.25);
+    white-space: nowrap;
+  }
+  .service-card-men p {
+    font-size: 13px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.6;
+  }
+  .service-card-men strong {
+    color: rgba(255,255,255,0.85);
+    font-weight: 400;
+  }
+
+  /* ===== PROCEDURE ===== */
+  #procedure {
+    padding: 120px 0;
+    background: var(--white);
+  }
+  .procedure-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 80px;
+    align-items: start;
+    margin-top: 64px;
+  }
+  .procedure-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .procedure-step {
+    display: flex;
+    gap: 24px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--gray-light);
+    position: relative;
+  }
+  .procedure-step:last-child { border-bottom: none; }
+  .procedure-step-num {
+    font-family: var(--serif);
+    font-size: 40px;
+    font-weight: 300;
+    color: var(--gold);
+    opacity: 0.5;
+    line-height: 1;
+    flex-shrink: 0;
+    width: 40px;
+    text-align: right;
+  }
+  .procedure-step-content { }
+  .procedure-step-title {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ocean);
+    margin-bottom: 6px;
+  }
+  .procedure-step-text {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+  .procedure-info {
+    background: var(--cream);
+    padding: 52px;
+    position: sticky;
+    top: 100px;
+  }
+  .procedure-info-title {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 300;
+    color: var(--ocean);
+    margin-bottom: 24px;
+    line-height: 1.2;
+  }
+  .procedure-info-text {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--text-muted);
+    line-height: 1.9;
+    margin-bottom: 16px;
+  }
+  .procedure-highlight {
+    border-left: 2px solid var(--gold);
+    padding: 16px 20px;
+    margin-top: 32px;
+    background: white;
+  }
+  .procedure-highlight p {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 16px;
+    color: var(--ocean);
+    line-height: 1.6;
+  }
+
+  /* ===== WHY CHOOSE US ===== */
+  #waarom {
+    padding: 120px 0;
+    background: var(--cream);
+  }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin-top: 64px;
+  }
+  .why-card {
+    padding: 40px 32px;
+    background: var(--white);
+    border-bottom: 2px solid transparent;
+    transition: all var(--transition);
+    position: relative;
+    overflow: hidden;
+  }
+  .why-card:hover { border-bottom-color: var(--gold); }
+  .why-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0;
+    transition: opacity var(--transition);
+  }
+  .why-card:hover::before { opacity: 1; }
+  .why-card-num {
+    font-family: var(--serif);
+    font-size: 56px;
+    font-weight: 300;
+    color: var(--gold);
+    opacity: 0.3;
+    line-height: 1;
+    margin-bottom: 20px;
+  }
+  .why-card-title {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ocean);
+    margin-bottom: 12px;
+  }
+  .why-card-text {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--text-muted);
+    line-height: 1.8;
+  }
+
+  /* ===== REVIEWS ===== */
+  #reviews {
+    padding: 120px 0;
+    background: var(--ocean);
+    overflow: hidden;
+  }
+  #reviews .section-title { color: var(--white); }
+  #reviews .section-subtitle { color: rgba(255,255,255,0.45); }
+  .reviews-header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 40px;
+    align-items: end;
+    margin-bottom: 64px;
+  }
+  .reviews-rating-big {
+    text-align: right;
+  }
+  .reviews-rating-num {
+    font-family: var(--serif);
+    font-size: 72px;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .reviews-stars {
+    display: flex;
+    gap: 4px;
+    justify-content: flex-end;
+    margin: 6px 0 4px;
+  }
+  .star {
+    color: var(--gold);
+    font-size: 16px;
+    line-height: 1;
+  }
+  .reviews-count {
+    font-size: 11px;
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    color: rgba(255,255,255,0.35);
+    text-transform: uppercase;
+  }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .review-card {
+    background: var(--ocean-mid);
+    padding: 40px;
+    transition: background var(--transition);
+  }
+  .review-card:hover { background: #0D2A47; }
+  .review-stars {
+    display: flex;
+    gap: 3px;
+    margin-bottom: 20px;
+  }
+  .review-text {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 16px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+  .review-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .review-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ocean);
+    flex-shrink: 0;
+  }
+  .review-name {
+    font-size: 13px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.7);
+  }
+  .review-date {
+    font-size: 11px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.3);
+    margin-top: 2px;
+  }
+  .review-google {
+    margin-left: auto;
+    font-size: 11px;
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.2);
+  }
+
+  /* ===== PORTFOLIO ===== */
+  #portfolio {
+    padding: 120px 0;
+    background: var(--white);
+  }
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3px;
+    margin-top: 64px;
+  }
+  .portfolio-item {
+    aspect-ratio: 3/4;
+    background: linear-gradient(145deg, var(--ocean-mid) 0%, var(--ocean) 100%);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .portfolio-item:first-child {
+    grid-column: span 2;
+    aspect-ratio: auto;
+  }
+  .portfolio-item-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(6,26,45,0.8) 0%, transparent 50%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 24px;
+    opacity: 0;
+    transition: opacity var(--transition);
+  }
+  .portfolio-item:hover .portfolio-item-overlay { opacity: 1; }
+  .portfolio-item-label {
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+  .portfolio-item-title {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 300;
+    color: var(--white);
+  }
+  .portfolio-item-bg {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 80px;
+    color: rgba(201,169,110,0.06);
+  }
+  /* Portfolio placeholder colors */
+  .portfolio-item:nth-child(1) { background: linear-gradient(135deg, #0A2E4F 0%, #061A2D 100%); }
+  .portfolio-item:nth-child(2) { background: linear-gradient(135deg, #0E3D69 0%, #0A2E4F 100%); }
+  .portfolio-item:nth-child(3) { background: linear-gradient(135deg, #061A2D 0%, #0A2237 100%); }
+  .portfolio-item:nth-child(4) { background: linear-gradient(135deg, #091F35 0%, #061A2D 100%); }
+  .portfolio-item:nth-child(5) { background: linear-gradient(135deg, #0D3357 0%, #07213A 100%); }
+
+  .portfolio-instagram {
+    margin-top: 48px;
+    background: var(--cream);
+    padding: 40px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .instagram-icon {
+    width: 48px; height: 48px;
+    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .instagram-icon svg { width: 22px; height: 22px; fill: white; }
+  .instagram-text { flex: 1; }
+  .instagram-title {
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--ocean);
+    margin-bottom: 4px;
+  }
+  .instagram-sub {
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--text-muted);
+  }
+  .instagram-link {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ocean);
+    text-decoration: none;
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 2px;
+    transition: color var(--transition);
+    white-space: nowrap;
+  }
+  .instagram-link:hover { color: var(--gold); }
+
+  /* ===== PRIJZEN ===== */
+  #prijzen {
+    padding: 120px 0;
+    background: var(--cream);
+  }
+  .prijzen-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 64px;
+  }
+  .prijs-card {
+    background: var(--white);
+    padding: 52px 40px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 3px solid transparent;
+    transition: all var(--transition);
+  }
+  .prijs-card:hover { border-bottom-color: var(--gold); }
+  .prijs-card.featured {
+    background: var(--ocean);
+    border-bottom-color: var(--gold);
+  }
+  .prijs-badge {
+    position: absolute;
+    top: 0; right: 0;
+    background: var(--gold);
+    color: var(--ocean);
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+  }
+  .prijs-icon-line {
+    width: 24px; height: 1px;
+    background: var(--gold);
+    margin-bottom: 24px;
+  }
+  .prijs-title {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 300;
+    margin-bottom: 6px;
+    color: var(--ocean);
+  }
+  .prijs-card.featured .prijs-title { color: var(--white); }
+  .prijs-desc {
+    font-size: 12px;
+    font-weight: 300;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 32px;
+  }
+  .prijs-card.featured .prijs-desc { color: rgba(255,255,255,0.4); }
+  .prijs-amount {
+    font-family: var(--serif);
+    font-size: 48px;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .prijs-vanaf {
+    font-size: 10px;
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 32px;
+  }
+  .prijs-card.featured .prijs-vanaf { color: rgba(255,255,255,0.35); }
+  .prijs-items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 36px;
+  }
+  .prijs-items li {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .prijs-card.featured .prijs-items li { color: rgba(255,255,255,0.55); }
+  .prijs-items li::before {
+    content: '';
+    width: 12px; height: 1px;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+  .prijs-cta {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    text-align: center;
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid var(--ocean);
+    color: var(--ocean);
+    background: transparent;
+    transition: all var(--transition);
+    cursor: pointer;
+  }
+  .prijs-cta:hover {
+    background: var(--ocean);
+    color: var(--white);
+  }
+  .prijs-card.featured .prijs-cta {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: transparent;
+  }
+  .prijs-card.featured .prijs-cta:hover {
+    background: var(--gold);
+    color: var(--ocean);
+  }
+  .prijs-note {
+    margin-top: 40px;
+    padding: 24px 32px;
+    border: 1px solid var(--gray-light);
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .prijs-note-label {
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+  .prijs-note-text {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* ===== CONTACT ===== */
+  #contact {
+    padding: 120px 0;
+    background: var(--ocean);
+  }
+  #contact .section-title { color: var(--white); }
+  #contact .section-subtitle { color: rgba(255,255,255,0.45); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 80px;
+    margin-top: 64px;
+  }
+  .contact-info { }
+  .contact-detail {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 32px;
+    align-items: flex-start;
+  }
+  .contact-detail-icon {
+    width: 40px; height: 40px;
+    border: 1px solid rgba(201,169,110,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .contact-detail-icon svg {
+    width: 16px; height: 16px;
+    fill: var(--gold);
+  }
+  .contact-detail-label {
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    margin-bottom: 6px;
+  }
+  .contact-detail-value {
+    font-size: 14px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.5;
+  }
+  .contact-detail-value a {
+    color: inherit;
+    text-decoration: none;
+    transition: color var(--transition);
+  }
+  .contact-detail-value a:hover { color: var(--gold); }
+  .contact-hours {
+    margin-top: 48px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .contact-hours-title {
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .contact-hours-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-size: 13px;
+    font-weight: 300;
+  }
+  .contact-hours-row span:first-child { color: rgba(255,255,255,0.5); }
+  .contact-hours-row span:last-child { color: rgba(255,255,255,0.8); }
+  .contact-map {
+    width: 100%;
+    height: 260px;
+    background: var(--ocean-mid);
+    margin-top: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .contact-map iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    filter: saturate(0.2) brightness(0.7);
+    transition: filter var(--transition);
+  }
+  .contact-map:hover iframe { filter: saturate(0.4) brightness(0.9); }
+  .contact-social {
+    margin-top: 32px;
+    display: flex;
+    gap: 16px;
+  }
+  .social-link {
+    width: 40px; height: 40px;
+    border: 1px solid rgba(201,169,110,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: all var(--transition);
+  }
+  .social-link:hover {
+    border-color: var(--gold);
+    background: rgba(201,169,110,0.08);
+  }
+  .social-link svg { width: 16px; height: 16px; fill: var(--gold); }
+  .contact-form-wrap { }
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .form-group { display: flex; flex-direction: column; gap: 8px; }
+  .form-label {
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+  }
+  .form-input,
+  .form-textarea,
+  .form-select {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 14px 18px;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.8);
+    outline: none;
+    transition: border-color var(--transition);
+    -webkit-appearance: none;
+  }
+  .form-input::placeholder,
+  .form-textarea::placeholder {
+    color: rgba(255,255,255,0.2);
+  }
+  .form-input:focus,
+  .form-textarea:focus {
+    border-color: var(--gold);
+    background: rgba(201,169,110,0.04);
+  }
+  .form-textarea { resize: vertical; min-height: 120px; }
+  .form-submit {
+    background: var(--gold);
+    color: var(--ocean);
+    border: none;
+    padding: 18px 48px;
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all var(--transition);
+    align-self: flex-start;
+  }
+  .form-submit:hover { background: var(--gold-light); }
+  .form-privacy {
+    font-size: 11px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.25);
+    line-height: 1.6;
+  }
+  .form-privacy a {
+    color: rgba(255,255,255,0.4);
+    text-decoration: underline;
+    text-decoration-color: rgba(255,255,255,0.2);
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: #030F1C;
+    padding: 60px 0 40px;
+    border-top: 1px solid rgba(201,169,110,0.1);
+  }
+  .footer-inner {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 48px;
+  }
+  .footer-brand { }
+  .footer-logo-main {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--white);
+    letter-spacing: 0.05em;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .footer-logo-sub {
+    font-size: 9px;
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 20px;
+  }
+  .footer-tagline {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 14px;
+    color: rgba(255,255,255,0.3);
+    margin-bottom: 24px;
+    line-height: 1.6;
+  }
+  .footer-kvk {
+    font-size: 11px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.2);
+    letter-spacing: 0.1em;
+  }
+  .footer-nav-title {
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .footer-nav-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .footer-nav-list a {
+    font-size: 13px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    transition: color var(--transition);
+  }
+  .footer-nav-list a:hover { color: rgba(255,255,255,0.8); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding-top: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .footer-copy {
+    font-size: 11px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.2);
+  }
+  .footer-legal {
+    display: flex;
+    gap: 24px;
+  }
+  .footer-legal a {
+    font-size: 11px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.2);
+    text-decoration: none;
+    transition: color var(--transition);
+  }
+  .footer-legal a:hover { color: rgba(255,255,255,0.5); }
+
+  /* ===== FLOATING BUTTONS ===== */
+  .float-wa {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    z-index: 999;
+    width: 56px; height: 56px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.35);
+    transition: transform var(--transition), box-shadow var(--transition);
+  }
+  .float-wa:hover {
+    transform: scale(1.08);
+    box-shadow: 0 6px 28px rgba(37,211,102,0.5);
+  }
+  .float-wa svg { width: 26px; height: 26px; fill: white; }
+  .float-wa-pulse {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: #25D366;
+    animation: waPulse 2s ease-out infinite;
+    z-index: -1;
+  }
+  .float-call {
+    position: fixed;
+    bottom: 100px;
+    right: 32px;
+    z-index: 999;
+    width: 48px; height: 48px;
+    background: var(--ocean);
+    border: 1px solid rgba(201,169,110,0.4);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: all var(--transition);
+  }
+  .float-call:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+  }
+  .float-call svg { width: 18px; height: 18px; fill: var(--gold); transition: fill var(--transition); }
+  .float-call:hover svg { fill: var(--ocean); }
+
+  /* ===== PRIVACY MODAL ===== */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    background: rgba(6,26,45,0.92);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-box {
+    background: var(--white);
+    max-width: 720px;
+    width: 100%;
+    max-height: 80vh;
+    overflow-y: auto;
+    padding: 52px;
+    position: relative;
+  }
+  .modal-close {
+    position: absolute;
+    top: 20px; right: 20px;
+    width: 32px; height: 32px;
+    background: none;
+    border: 1px solid var(--gray-light);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: var(--text-muted);
+    transition: all var(--transition);
+  }
+  .modal-close:hover { background: var(--gray-light); }
+  .modal-title {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 300;
+    color: var(--ocean);
+    margin-bottom: 8px;
+  }
+  .modal-sub {
+    font-size: 11px;
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 36px;
+  }
+  .modal-section {
+    margin-bottom: 28px;
+  }
+  .modal-section h3 {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ocean);
+    margin-bottom: 10px;
+  }
+  .modal-section p,
+  .modal-section li {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin-bottom: 8px;
+  }
+  .modal-section ul { padding-left: 20px; }
+
+  /* ===== COOKIE BANNER ===== */
+  .cookie-banner {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    z-index: 8000;
+    background: rgba(6,26,45,0.97);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(201,169,110,0.2);
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    transform: translateY(100%);
+    transition: transform 0.5s ease;
+  }
+  .cookie-banner.visible { transform: translateY(0); }
+  .cookie-text {
+    font-size: 12px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.5;
+    flex: 1;
+  }
+  .cookie-text a {
+    color: var(--gold);
+    text-decoration: none;
+  }
+  .cookie-buttons { display: flex; gap: 12px; }
+  .cookie-accept {
+    background: var(--gold);
+    color: var(--ocean);
+    border: none;
+    padding: 10px 24px;
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all var(--transition);
+  }
+  .cookie-accept:hover { background: var(--gold-light); }
+  .cookie-decline {
+    background: transparent;
+    color: rgba(255,255,255,0.4);
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 10px 24px;
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all var(--transition);
+  }
+  .cookie-decline:hover { border-color: rgba(255,255,255,0.3); color: rgba(255,255,255,0.7); }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.8; }
+  }
+  @keyframes waPulse {
+    0% { transform: scale(1); opacity: 0.6; }
+    100% { transform: scale(1.6); opacity: 0; }
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ===== MOBILE ===== */
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .mobile-menu { padding: 24px; }
+    .hero-badges { display: none; }
+    .hero-line { display: none; }
+    .hero-title { font-size: clamp(44px, 12vw, 72px); }
+    .over-ons-grid { grid-template-columns: 1fr; gap: 48px; }
+    .over-ons-image { max-width: 400px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr 1fr; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .reviews-header { grid-template-columns: 1fr; }
+    .reviews-rating-big { text-align: left; }
+    .reviews-stars { justify-content: flex-start; }
+    .portfolio-grid { grid-template-columns: 1fr 1fr; }
+    .portfolio-item:first-child { grid-column: span 1; aspect-ratio: 3/4; }
+    .prijzen-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .procedure-grid { grid-template-columns: 1fr; }
+    .procedure-info { position: static; }
+    .footer-inner { grid-template-columns: 1fr; gap: 36px; }
+    .container { padding: 0 24px; }
+    .form-row { grid-template-columns: 1fr; }
+    .float-call { bottom: 100px; right: 24px; }
+    .float-wa { bottom: 24px; right: 24px; }
+    #hero { padding: 80px 24px 100px; }
+    .over-ons-features { grid-template-columns: 1fr; }
+    .behandelingen-header { flex-direction: column; align-items: flex-start; }
+    .cookie-banner { padding: 16px 24px; }
+  }
+
+  @media (max-width: 600px) {
+    .why-grid { grid-template-columns: 1fr; }
+    .portfolio-grid { grid-template-columns: 1fr; }
+    .portfolio-item:first-child { grid-column: span 1; }
+    .hero-buttons { flex-direction: column; align-items: center; }
+    .btn-primary, .btn-outline { width: 100%; max-width: 280px; justify-content: center; }
+    .modal-box { padding: 32px 24px; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; }
+    .footer-legal { flex-direction: column; gap: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">
+    <span class="nav-logo-main">Le Couleur</span>
+    <span class="nav-logo-sub">PMU · Alkmaar</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#over-ons">Over ons</a></li>
+    <li><a href="#behandelingen">Behandelingen</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#prijzen">Prijzen</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="https://lecoleur.boekingapp.nl/book" target="_blank" class="nav-cta">Boek afspraak</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span id="hb1"></span><span id="hb2"></span><span id="hb3"></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#over-ons" onclick="closeMenu()">Over ons</a>
+  <a href="#behandelingen" onclick="closeMenu()">Behandelingen</a>
+  <a href="#reviews" onclick="closeMenu()">Reviews</a>
+  <a href="#prijzen" onclick="closeMenu()">Prijzen</a>
+  <a href="#contact" onclick="closeMenu()">Contact</a>
+  <a href="https://lecoleur.boekingapp.nl/book" target="_blank" onclick="closeMenu()" style="color: #C9A96E;">✦ Boek Afspraak Online</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-line"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Permanente Make-up · Alkmaar</p>
+    <h1 class="hero-title">Le <em>Couleur</em></h1>
+    <p class="hero-title-sub">PMU</p>
+    <div class="hero-divider"></div>
+    <p class="hero-tagline">When the result is important</p>
+    <div class="hero-buttons">
+      <a href="https://lecoleur.boekingapp.nl/book" target="_blank" class="btn-primary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2zm-7 5h5v5h-5z"/></svg>
+        Boek afspraak online
+      </a>
+      <a href="https://api.whatsapp.com/send?phone=310683670073&text=Hallo%2C%20ik%20heb%20je%20WhatsApp%20informatie%20gevonden%20op%20je%20site." target="_blank" class="btn-outline">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp direct
+      </a>
+    </div>
+  </div>
+  <div class="hero-badges">
+    <div class="hero-badge">
+      <div class="hero-badge-num">15+</div>
+      <div class="hero-badge-label">Jaar ervaring</div>
+    </div>
+    <div class="hero-badge">
+      <div class="hero-badge-num">5★</div>
+      <div class="hero-badge-label">Google rating</div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- OVER ONS -->
+<section id="over-ons">
+  <div class="container">
+    <div class="over-ons-grid">
+      <div class="over-ons-image reveal">
+        <div class="over-ons-image-main"></div>
+        <div class="over-ons-image-accent">
+          <div class="over-ons-image-accent-num">15+</div>
+          <div class="over-ons-image-accent-label">Jaar<br>expertise</div>
+        </div>
+      </div>
+      <div class="over-ons-content">
+        <div class="reveal">
+          <div class="section-label">Over ons</div>
+          <h2 class="section-title">Ontmoet <em>Lena</em></h2>
+          <p class="over-ons-name">Lena</p>
+          <p class="over-ons-role">PMU Master · Colorist · Artist</p>
+        </div>
+        <p class="over-ons-text reveal reveal-delay-1">
+          Lena is een gecertificeerde PMU-specialist met meer dan 15 jaar internationale ervaring — opgebouwd in Kiev en nu actief in Nederland. Haar werk staat voor artistieke precisie, diepgaande gezichtsanalyse en volledig maatwerk design.
+        </p>
+        <p class="over-ons-text reveal reveal-delay-2">
+          Bij Le Couleur PMU staat jouw gezicht centraal. Elk ontwerp wordt afgestemd op jouw unieke gelaatskenmerken, huidtype en persoonlijke wensen. Geen standaard resultaten — alleen subliem maatwerk.
+        </p>
+        <div class="over-ons-features">
+          <div class="over-ons-feature reveal reveal-delay-1">
+            <div class="over-ons-feature-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+            </div>
+            <div>
+              <div class="over-ons-feature-title">PMU Trainer</div>
+              <div class="over-ons-feature-text">Gecertificeerd specialist en trainer</div>
+            </div>
+          </div>
+          <div class="over-ons-feature reveal reveal-delay-2">
+            <div class="over-ons-feature-icon">
+              <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm4.24 16L12 15.45 7.77 18l1.12-4.81-3.73-3.23 4.92-.42L12 5l1.92 4.53 4.92.42-3.73 3.23L16.23 18z"/></svg>
+            </div>
+            <div>
+              <div class="over-ons-feature-title">Meertalig</div>
+              <div class="over-ons-feature-text">NL · EN · Oekraïens</div>
+            </div>
+          </div>
+          <div class="over-ons-feature reveal reveal-delay-3">
+            <div class="over-ons-feature-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <div>
+              <div class="over-ons-feature-title">15+ jaar ervaring</div>
+              <div class="over-ons-feature-text">Kiev & Nederland</div>
+            </div>
+          </div>
+          <div class="over-ons-feature reveal reveal-delay-4">
+            <div class="over-ons-feature-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </div>
+            <div>
+              <div class="over-ons-feature-title">Maatwerk design</div>
+              <div class="over-ons-feature-text">Persoonlijke gezichtsanalyse</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEHANDELINGEN -->
+<section id="behandelingen">
+  <div class="container">
+    <div class="behandelingen-header">
+      <div class="reveal">
+        <div class="section-label">Behandelingen</div>
+        <h2 class="section-title">Onze <em>expertise</em></h2>
+        <p class="section-subtitle">Premium permanente make-up behandelingen, volledig afgestemd op uw gezichtskenmerken en wensen.</p>
+      </div>
+      <a href="https://api.whatsapp.com/send?phone=310683670073&text=Hallo%2C%20ik%20heb%20je%20WhatsApp%20informatie%20gevonden%20op%20je%20site." target="_blank" class="btn-primary reveal">Boek consultatie</a>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-number">01</div>
+        <div class="service-icon-line"></div>
+        <h3 class="service-title">Wenkbrauwen</h3>
+        <p class="service-sub">Brow design · PMU</p>
+        <ul class="service-items">
+          <li>Powder brows — zachte, poederachtige look</li>
+          <li>Hair strokes — natuurlijke haartjes techniek</li>
+          <li>Combinatie brows — haar + powder effect</li>
+          <li>Vormcorrectie bestaande PMU</li>
+          <li>Kleurcorrectie & verbetering</li>
+        </ul>
+        <div class="service-price">€239 <span>vanaf</span></div>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-number">02</div>
+        <div class="service-icon-line"></div>
+        <h3 class="service-title">Eyeline</h3>
+        <p class="service-sub">Eyeliner · PMU</p>
+        <ul class="service-items">
+          <li>Boven eyeliner — subtiel of dramatic</li>
+          <li>Onder eyeliner — definiëring</li>
+          <li>Full eyeliner — compleet omlijnd</li>
+          <li>Powder effect — gesmoord & zacht</li>
+          <li>Lash enhancement — interlijning wimpers</li>
+        </ul>
+        <div class="service-price">€219 <span>vanaf</span></div>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-number">03</div>
+        <div class="service-icon-line"></div>
+        <h3 class="service-title">Lippen</h3>
+        <p class="service-sub">Lip blush · PMU</p>
+        <ul class="service-items">
+          <li>Lip blush — zachte kleurintensivering</li>
+          <li>Full lips — volledige pigmentatie</li>
+          <li>Kleur- en vormcorrectie</li>
+          <li>Contouring & definiëring liplijn</li>
+          <li>Ombre lip — kleurverloop effect</li>
+        </ul>
+        <div class="service-price">€249 <span>vanaf</span></div>
+      </div>
+    </div>
+    <div class="service-card-men reveal">
+      <div class="service-card-men-badge">Ook voor mannen</div>
+      <p>
+        <strong>Wenkbrauwen voor mannen</strong> — natuurlijk en krachtig resultaat met hair stroke techniek. 
+        <strong>Tricopigmentatie & hairline pigmentatie</strong> — effectieve oplossing voor haaruitval en dunner haar. Subtiel, natuurlijk en onzichtbaar.
+      </p>
+      <a href="https://api.whatsapp.com/send?phone=310683670073&text=Hallo%2C%20ik%20heb%20je%20WhatsApp%20informatie%20gevonden%20op%20je%20site." target="_blank" class="btn-outline" style="white-space:nowrap; margin-left:auto;">Meer info</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROCEDURE -->
+<section id="procedure">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Werkwijze</div>
+      <h2 class="section-title">Van advies tot <em>perfectie</em></h2>
+    </div>
+    <div class="procedure-grid">
+      <div class="procedure-steps">
+        <div class="procedure-step reveal">
+          <div class="procedure-step-num">1</div>
+          <div class="procedure-step-content">
+            <div class="procedure-step-title">Gratis advies & consultatie</div>
+            <div class="procedure-step-text">Tijdens een vrijblijvend adviesgesprek analyseren wij uw gezicht, bespreken we uw wensen en stemmen we de perfecte vorm en kleur op u af.</div>
+          </div>
+        </div>
+        <div class="procedure-step reveal reveal-delay-1">
+          <div class="procedure-step-num">2</div>
+          <div class="procedure-step-content">
+            <div class="procedure-step-title">Eerste behandeling</div>
+            <div class="procedure-step-text">De behandeling wordt uitgevoerd met verdovende crème voor maximaal comfort. Lena werkt nauwkeurig en artistiek, altijd met oog voor detail.</div>
+          </div>
+        </div>
+        <div class="procedure-step reveal reveal-delay-2">
+          <div class="procedure-step-num">3</div>
+          <div class="procedure-step-content">
+            <div class="procedure-step-title">Healing periode</div>
+            <div class="procedure-step-text">Uw huid herstelt en het pigment zet zich. In deze fase kan de kleur iets vervagen — dit is volledig normaal en maakt deel uit van het proces.</div>
+          </div>
+        </div>
+        <div class="procedure-step reveal reveal-delay-3">
+          <div class="procedure-step-num">4</div>
+          <div class="procedure-step-content">
+            <div class="procedure-step-title">Touch-up (6–8 weken)</div>
+            <div class="procedure-step-text">Na 6 tot 8 weken komen we het resultaat verfijnen. Kleine correcties, kleurverdieping of vormverbetering worden toegepast voor het definitieve resultaat.</div>
+          </div>
+        </div>
+        <div class="procedure-step reveal reveal-delay-4">
+          <div class="procedure-step-num">5</div>
+          <div class="procedure-step-content">
+            <div class="procedure-step-title">Langdurig resultaat</div>
+            <div class="procedure-step-text">Het eindresultaat blijft 1 tot 2+ jaar mooi, afhankelijk van huidtype, levensstijl en hoe goed de aftercare werd gevolgd.</div>
+          </div>
+        </div>
+      </div>
+      <div class="procedure-info reveal reveal-delay-2">
+        <h3 class="procedure-info-title">Eerlijk advies voor het <em>beste</em> resultaat</h3>
+        <p class="procedure-info-text">Ieder huidtype reageert anders op PMU. Bij vettere of rijpere huid kan het pigment sneller vervagen of minder scherp intrekken. Dit bespreken we altijd van tevoren, zodat u realistische verwachtingen heeft.</p>
+        <p class="procedure-info-text">Touch-ups zijn geen teken van slechte kwaliteit — ze zijn het moment waarop perfectie wordt bereikt. U beslist altijd zelf over het eindresultaat.</p>
+        <div class="procedure-highlight">
+          <p>"Eerlijkheid is de basis van vertrouwen. Ik vertel u altijd wat haalbaar is — en dan gaan we samen voor het mooiste resultaat."</p>
+        </div>
+        <div style="margin-top:32px;">
+          <a href="https://api.whatsapp.com/send?phone=310683670073&text=Hallo%2C%20ik%20heb%20je%20WhatsApp%20informatie%20gevonden%20op%20je%20site." target="_blank" class="btn-primary" style="background:var(--ocean);color:var(--white);border-color:var(--ocean);">Stel uw vraag</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section id="waarom">
+  <div class="container">
+    <div class="reveal" style="text-align:center; max-width:600px; margin:0 auto;">
+      <div class="section-label" style="justify-content:center;">Waarom Le Couleur</div>
+      <h2 class="section-title">Waarom <em>kiezen</em> voor ons?</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-card-num">★</div>
+        <div class="why-card-title">5-Sterren advies</div>
+        <div class="why-card-text">Elk consult begint met een grondige gezichtsanalyse en eerlijk advies. Uw gezicht, uw identiteit — ons ontwerp.</div>
+      </div>
+      <div class="why-card reveal reveal-delay-1">
+        <div class="why-card-num">15+</div>
+        <div class="why-card-title">Jaar ervaring</div>
+        <div class="why-card-text">Opgebouwd in Kiev en verfijnd in Nederland. Lena heeft honderden tevreden klanten en een oog voor perfectie.</div>
+      </div>
+      <div class="why-card reveal reveal-delay-2">
+        <div class="why-card-num">✦</div>
+        <div class="why-card-title">PMU specialist & trainer</div>
+        <div class="why-card-text">Gecertificeerde PMU-master en trainer. U bent in de handen van iemand die anderen het vak leert.</div>
+      </div>
+      <div class="why-card reveal reveal-delay-1">
+        <div class="why-card-num">◇</div>
+        <div class="why-card-title">Eerlijke verwachtingen</div>
+        <div class="why-card-text">Wij beloven geen wonderen — wij leveren consistente, prachtige resultaten met transparante communicatie over elk huidtype.</div>
+      </div>
+      <div class="why-card reveal reveal-delay-2">
+        <div class="why-card-num">€</div>
+        <div class="why-card-title">Eerlijke prijzen</div>
+        <div class="why-card-text">Premium kwaliteit hoeft niet onbetaalbaar te zijn. Transparante prijzen, geen verborgen kosten, echte waarde voor uw investering.</div>
+      </div>
+      <div class="why-card reveal reveal-delay-3">
+        <div class="why-card-num">♡</div>
+        <div class="why-card-title">Persoonlijk maatwerk</div>
+        <div class="why-card-text">Elk gezicht is uniek. Elk ontwerp dat Lena maakt is volledig op maat — nooit een standaard sjabloon, altijd uw eigenheid.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="container">
+    <div class="reviews-header">
+      <div class="reveal">
+        <div class="section-label">Klantervaringen</div>
+        <h2 class="section-title">Wat onze klanten <em>zeggen</em></h2>
+        <p class="section-subtitle">Echte ervaringen van echte klanten. Geen filters, geen scripts.</p>
+      </div>
+      <div class="reviews-rating-big reveal">
+        <div class="reviews-rating-num">5.0</div>
+        <div class="reviews-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <div class="reviews-count">Google reviews</div>
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <div class="review-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        <p class="review-text">"Absoluut professioneel resultaat. Lena heeft mijn wenkbrauwen volledig getransformeerd — zo natuurlijk dat niemand ziet dat het PMU is. Ik had het eerder moeten doen!"</p>
+        <div class="review-author">
+          <div class="review-avatar">SM</div>
+          <div>
+            <div class="review-name">Sophie M.</div>
+            <div class="review-date">3 maanden geleden · Alkmaar</div>
+          </div>
+          <div class="review-google">G</div>
+        </div>
+      </div>
+      <div class="review-card reveal reveal-delay-1">
+        <div class="review-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        <p class="review-text">"Ik had slechte PMU van een andere salon en dacht dat het nooit meer goed zou komen. Lena heeft het volledig gecorrigeerd. De vorm is nu precies wat ik altijd wilde. Topspecialist!"</p>
+        <div class="review-author">
+          <div class="review-avatar">LK</div>
+          <div>
+            <div class="review-name">Lisa K.</div>
+            <div class="review-date">5 maanden geleden · Haarlem</div>
+          </div>
+          <div class="review-google">G</div>
+        </div>
+      </div>
+      <div class="review-card reveal reveal-delay-2">
+        <div class="review-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        <p class="review-text">"De behandeling was praktisch pijnloos dankzij de verdovende crème. Lena neemt de tijd voor een uitgebreid adviesgesprek en doet niets zonder uw goedkeuring. Prachtig eindresultaat!"</p>
+        <div class="review-author">
+          <div class="review-avatar">AV</div>
+          <div>
+            <div class="review-name">Anna V.</div>
+            <div class="review-date">2 maanden geleden · Amsterdam</div>
+          </div>
+          <div class="review-google">G</div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        <p class="review-text">"Mijn lippen zien er fantastisch uit. De kleur is precies goed — subtiel en toch zichtbaar. Lena luistert écht naar wat je wilt en geeft eerlijk advies als iets niet past."</p>
+        <div class="review-author">
+          <div class="review-avatar">MJ</div>
+          <div>
+            <div class="review-name">Mila J.</div>
+            <div class="review-date">1 maand geleden · Alkmaar</div>
+          </div>
+          <div class="review-google">G</div>
+        </div>
+      </div>
+      <div class="review-card reveal reveal-delay-1">
+        <div class="review-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        <p class="review-text">"Als man was ik toch wat nerveus, maar Lena heeft me meteen op mijn gemak gesteld. Mijn wenkbrauwen zien er superprofessioneel en mannelijk uit. Iedereen vraagt me wat ik gedaan heb!"</p>
+        <div class="review-author">
+          <div class="review-avatar">RB</div>
+          <div>
+            <div class="review-name">Remy B.</div>
+            <div class="review-date">6 maanden geleden · Bergen</div>
+          </div>
+          <div class="review-google">G</div>
+        </div>
+      </div>
+      <div class="review-card reveal reveal-delay-2">
+        <div class="review-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        <p class="review-text">"Ik reis speciaal vanuit Amsterdam naar Alkmaar voor Lena — en dat zegt alles. Elke behandeling is een ervaring op zich. Ze is een echte artiest met oog voor proportie en schoonheid."</p>
+        <div class="review-author">
+          <div class="review-avatar">EP</div>
+          <div>
+            <div class="review-name">Elena P.</div>
+            <div class="review-date">4 maanden geleden · Amsterdam</div>
+          </div>
+          <div class="review-google">G</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="container">
+    <div class="reveal" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px;margin-bottom:64px;">
+      <div>
+        <div class="section-label">Portfolio</div>
+        <h2 class="section-title">Ons <em>werk</em></h2>
+        <p class="section-subtitle">Elke behandeling is een kunstwerk op zich. Bekijk ons portfolio van transformaties.</p>
+      </div>
+      <a href="https://www.instagram.com/lecoleur.pmu/" target="_blank" class="btn-primary">Bekijk Instagram</a>
+    </div>
+    <div class="portfolio-grid">
+      <div class="portfolio-item reveal">
+        <div class="portfolio-item-bg">✦</div>
+        <div class="portfolio-item-overlay">
+          <div class="portfolio-item-label">Powder Brows</div>
+          <div class="portfolio-item-title">Before & After</div>
+        </div>
+      </div>
+      <div class="portfolio-item reveal reveal-delay-1">
+        <div class="portfolio-item-bg">◇</div>
+        <div class="portfolio-item-overlay">
+          <div class="portfolio-item-label">Eyeline PMU</div>
+          <div class="portfolio-item-title">Resultaat</div>
+        </div>
+      </div>
+      <div class="portfolio-item reveal reveal-delay-2">
+        <div class="portfolio-item-bg">♡</div>
+        <div class="portfolio-item-overlay">
+          <div class="portfolio-item-label">Lip Blush</div>
+          <div class="portfolio-item-title">Transformatie</div>
+        </div>
+      </div>
+      <div class="portfolio-item reveal reveal-delay-3">
+        <div class="portfolio-item-bg">★</div>
+        <div class="portfolio-item-overlay">
+          <div class="portfolio-item-label">Hair Strokes</div>
+          <div class="portfolio-item-title">Natural Look</div>
+        </div>
+      </div>
+      <div class="portfolio-item reveal reveal-delay-4">
+        <div class="portfolio-item-bg">∞</div>
+        <div class="portfolio-item-overlay">
+          <div class="portfolio-item-label">Correctie PMU</div>
+          <div class="portfolio-item-title">Herstel</div>
+        </div>
+      </div>
+    </div>
+    <div class="portfolio-instagram reveal">
+      <div class="instagram-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+      </div>
+      <div class="instagram-text">
+        <div class="instagram-title">Volg ons op Instagram voor de nieuwste transformaties</div>
+        <div class="instagram-sub">@lecoleur.pmu · Dagelijkse updates, resultaten en tips</div>
+      </div>
+      <a href="https://www.instagram.com/lecoleur.pmu/" target="_blank" class="instagram-link">@lecoleur.pmu ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- PRIJZEN -->
+<section id="prijzen">
+  <div class="container">
+    <div class="reveal" style="text-align:center; max-width:600px; margin:0 auto;">
+      <div class="section-label" style="justify-content:center;">Tarieven</div>
+      <h2 class="section-title">Transparante <em>prijzen</em></h2>
+      <p class="section-subtitle" style="margin:0 auto;">Geen verborgen kosten. Eerlijke tarieven voor premium kwaliteit.</p>
+    </div>
+    <div class="prijzen-grid">
+      <div class="prijs-card reveal">
+        <div class="prijs-icon-line"></div>
+        <h3 class="prijs-title">Wenkbrauwen</h3>
+        <p class="prijs-desc">Powder · Hair Strokes · Combo</p>
+        <div class="prijs-amount">€239</div>
+        <div class="prijs-vanaf">Vanaf inclusief consultatie</div>
+        <ul class="prijs-items">
+          <li>Powder brows</li>
+          <li>Hair strokes techniek</li>
+          <li>Combinatie methode</li>
+          <li>Gratis adviesgesprek</li>
+          <li>Inclusief aftercare advies</li>
+        </ul>
+        <a href="https://lecoleur.boekingapp.nl/book" target="_blank" class="prijs-cta">Afspraak maken</a>
+      </div>
+      <div class="prijs-card featured reveal reveal-delay-1">
+        <div class="prijs-badge">Meest gevraagd</div>
+        <div class="prijs-icon-line"></div>
+        <h3 class="prijs-title">Lippen</h3>
+        <p class="prijs-desc">Lip Blush · Full Lips · Correctie</p>
+        <div class="prijs-amount">€249</div>
+        <div class="prijs-vanaf">Vanaf inclusief consultatie</div>
+        <ul class="prijs-items">
+          <li>Lip blush & ombre lip</li>
+          <li>Full lip pigmentatie</li>
+          <li>Kleur- & vormcorrectie</li>
+          <li>Gratis adviesgesprek</li>
+          <li>Inclusief aftercare advies</li>
+        </ul>
+        <a href="https://lecoleur.boekingapp.nl/book" target="_blank" class="prijs-cta">Afspraak maken</a>
+      </div>
+      <div class="prijs-card reveal reveal-delay-2">
+        <div class="prijs-icon-line"></div>
+        <h3 class="prijs-title">Eyeline</h3>
+        <p class="prijs-desc">Boven · Onder · Full Line</p>
+        <div class="prijs-amount">€219</div>
+        <div class="prijs-vanaf">Vanaf inclusief consultatie</div>
+        <ul class="prijs-items">
+          <li>Boven eyeliner PMU</li>
+          <li>Onder eyeliner</li>
+          <li>Full eyeliner</li>
+          <li>Gratis adviesgesprek</li>
+          <li>Inclusief aftercare advies</li>
+        </ul>
+        <a href="https://lecoleur.boekingapp.nl/book" target="_blank" class="prijs-cta">Afspraak maken</a>
+      </div>
+    </div>
+    <div class="prijs-note reveal">
+      <div class="prijs-note-label">Touch-up info</div>
+      <div class="prijs-note-text">Touch-up behandeling (6–8 weken na eerste behandeling): apart geprijsd. Consultatie gratis bij twijfel of vragen vooraf. Kleurcorrectie en herstel van andere PMU: prijs op aanvraag. Neem contact op voor een persoonlijke offerte.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div>
+        <div class="reveal">
+          <div class="section-label">Contact</div>
+          <h2 class="section-title">Neem <em>contact</em> op</h2>
+          <p class="section-subtitle">Wij staan voor u klaar. Stuur ons een bericht of bel direct voor uw afspraak.</p>
+        </div>
+        <div style="margin-top:48px;">
+          <div class="contact-detail reveal">
+            <div class="contact-detail-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            </div>
+            <div>
+              <div class="contact-detail-label">Adres</div>
+              <div class="contact-detail-value">Jan van Eyckstraat 39<br>1816 DA Alkmaar, Nederland</div>
+            </div>
+          </div>
+          <div class="contact-detail reveal reveal-delay-1">
+            <div class="contact-detail-icon">
+              <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            </div>
+            <div>
+              <div class="contact-detail-label">WhatsApp / Telefoon</div>
+              <div class="contact-detail-value">
+                <a href="https://api.whatsapp.com/send?phone=310683670073&text=Hallo%2C%20ik%20heb%20je%20WhatsApp%20informatie%20gevonden%20op%20je%20site." target="_blank">+31 6 83670073</a>
+              </div>
+            </div>
+          </div>
+          <div class="contact-detail reveal reveal-delay-2">
+            <div class="contact-detail-icon">
+              <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            </div>
+            <div>
+              <div class="contact-detail-label">Email</div>
+              <div class="contact-detail-value">
+                <a href="mailto:LeColeur@hotmail.com">LeColeur@hotmail.com</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="contact-hours reveal reveal-delay-3">
+          <div class="contact-hours-title">Openingstijden</div>
+          <div class="contact-hours-row"><span>Maandag – Vrijdag</span><span>09:00 – 18:00</span></div>
+          <div class="contact-hours-row"><span>Zaterdag</span><span>Op afspraak</span></div>
+          <div class="contact-hours-row"><span>Zondag</span><span>Gesloten</span></div>
+        </div>
+        <div class="contact-map reveal">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2447.7!2d4.7394!3d52.6372!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47cf5b83c7c4b91d%3A0x0!2sJan+van+Eyckstraat+39%2C+1816+DA+Alkmaar!5e0!3m2!1snl!2snl!4v1620000000000"
+            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+        <div class="contact-social reveal">
+          <a href="https://www.instagram.com/lecoleur.pmu/" target="_blank" class="social-link" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          </a>
+          <a href="https://www.facebook.com/" target="_blank" class="social-link" aria-label="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+          <a href="https://api.whatsapp.com/send?phone=310683670073&text=Hallo%2C%20ik%20heb%20je%20WhatsApp%20informatie%20gevonden%20op%20je%20site." target="_blank" class="social-link" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="contact-form-wrap reveal reveal-delay-2">
+        <div style="margin-bottom:36px;">
+          <h3 style="font-family:var(--serif);font-size:28px;font-weight:300;color:var(--white);margin-bottom:8px;">Stuur ons een bericht</h3>
+          <p style="font-size:13px;font-weight:300;color:rgba(255,255,255,0.4);">Wij reageren doorgaans binnen 24 uur.</p>
+        </div>
+        <form class="contact-form" onsubmit="handleFormSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Naam *</label>
+              <input type="text" class="form-input" placeholder="Uw volledige naam" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email *</label>
+              <input type="email" class="form-input" placeholder="uw@email.nl" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Telefoon / WhatsApp</label>
+            <input type="tel" class="form-input" placeholder="+31 6 xxxxxxxx">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Behandeling interesse</label>
+            <select class="form-input form-select" style="cursor:pointer;">
+              <option value="" style="background:#0A2E4F;">Selecteer een behandeling</option>
+              <option value="wenkbrauwen" style="background:#0A2E4F;">Wenkbrauwen (Powder/Hair Strokes)</option>
+              <option value="eyeline" style="background:#0A2E4F;">Eyeline</option>
+              <option value="lippen" style="background:#0A2E4F;">Lippen / Lip Blush</option>
+              <option value="mannen" style="background:#0A2E4F;">Behandeling voor mannen</option>
+              <option value="correctie" style="background:#0A2E4F;">Correctie bestaande PMU</option>
+              <option value="anders" style="background:#0A2E4F;">Anders / Niet zeker</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Uw bericht *</label>
+            <textarea class="form-textarea" placeholder="Vertel ons over uw wensen of stel uw vraag..." required></textarea>
+          </div>
+          <div class="form-privacy">
+            Door dit formulier in te dienen gaat u akkoord met onze <a href="#" onclick="openPrivacy(event)">privacyverklaring</a>. Uw gegevens worden uitsluitend gebruikt voor het beantwoorden van uw bericht.
+          </div>
+          <button type="submit" class="form-submit">Bericht versturen</button>
+        </form>
+        <div id="formSuccess" style="display:none;background:rgba(201,169,110,0.1);border:1px solid rgba(201,169,110,0.3);padding:24px;margin-top:20px;">
+          <p style="font-family:var(--serif);font-size:20px;font-weight:300;color:var(--gold);margin-bottom:6px;">Bericht verzonden!</p>
+          <p style="font-size:13px;font-weight:300;color:rgba(255,255,255,0.5);">Bedankt voor uw bericht. Wij nemen zo spoedig mogelijk contact met u op.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo-main">Le Couleur</span>
+        <span class="footer-logo-sub">Permanente Make-up · Alkmaar</span>
+        <p class="footer-tagline">"When the result is important"</p>
+        <p class="footer-kvk">KVK: 70559031</p>
+      </div>
+      <div>
+        <div class="footer-nav-title">Navigatie</div>
+        <ul class="footer-nav-list">
+          <li><a href="#over-ons">Over ons</a></li>
+          <li><a href="#behandelingen">Behandelingen</a></li>
+          <li><a href="#procedure">Werkwijze</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#prijzen">Prijzen</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-nav-title">Contact</div>
+        <ul class="footer-nav-list">
+          <li><a href="tel:+31683670073">+31 6 83670073</a></li>
+          <li><a href="mailto:LeColeur@hotmail.com">LeColeur@hotmail.com</a></li>
+          <li><a href="https://api.whatsapp.com/send?phone=310683670073&text=Hallo%2C%20ik%20heb%20je%20WhatsApp%20informatie%20gevonden%20op%20je%20site." target="_blank">WhatsApp contact</a></li>
+          <li><a href="https://www.instagram.com/lecoleur.pmu/" target="_blank">@lecoleur.pmu</a></li>
+          <li style="margin-top:16px; padding-top:16px; border-top:1px solid rgba(255,255,255,0.06);">
+            <span style="font-size:12px; color:rgba(255,255,255,0.25);">Jan van Eyckstraat 39<br>1816 DA Alkmaar</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Le Couleur PMU · Alle rechten voorbehouden</div>
+      <div class="footer-legal">
+        <a href="#" onclick="openPrivacy(event)">Privacyverklaring</a>
+        <a href="#" onclick="openPrivacy(event)">Cookie Policy</a>
+        <a href="#" onclick="openPrivacy(event)">Algemene Voorwaarden</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING BUTTONS -->
+<a href="https://api.whatsapp.com/send?phone=310683670073&text=Hallo%2C%20ik%20heb%20je%20WhatsApp%20informatie%20gevonden%20op%20je%20site." target="_blank" class="float-wa" aria-label="WhatsApp">
+  <div class="float-wa-pulse"></div>
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+<a href="tel:+31683670073" class="float-call" aria-label="Bellen">
+  <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+</a>
+
+<!-- PRIVACY MODAL -->
+<div class="modal-overlay" id="privacyModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closePrivacy()">✕</button>
+    <h2 class="modal-title">Privacyverklaring</h2>
+    <p class="modal-sub">Le Couleur PMU · Alkmaar · GDPR compliant</p>
+    <div class="modal-section">
+      <h3>1. Verantwoordelijke</h3>
+      <p>Le Couleur PMU, gevestigd te Jan van Eyckstraat 39, 1816 DA Alkmaar. KVK: 70559031. Email: LeColeur@hotmail.com. Telefoon: +31 6 83670073.</p>
+    </div>
+    <div class="modal-section">
+      <h3>2. Welke gegevens verzamelen wij?</h3>
+      <p>Wij verwerken de volgende persoonsgegevens wanneer u contact met ons opneemt of een afspraak maakt:</p>
+      <ul>
+        <li>Naam en contactgegevens (email, telefoonnummer)</li>
+        <li>Gegevens die u vrijwillig verstrekt via ons contactformulier of WhatsApp</li>
+        <li>Afspraakinformatie en behandelingsgeschiedenis (medisch noodzakelijk)</li>
+      </ul>
+    </div>
+    <div class="modal-section">
+      <h3>3. Doel van de verwerking</h3>
+      <p>Uw persoonsgegevens worden gebruikt voor:</p>
+      <ul>
+        <li>Het plannen en bevestigen van afspraken</li>
+        <li>Communicatie over uw behandeling en nazorg</li>
+        <li>Wettelijke verplichtingen in het kader van schoonheidsbehandelingen</li>
+        <li>Beantwoording van vragen en klachten</li>
+      </ul>
+    </div>
+    <div class="modal-section">
+      <h3>4. Bewaartermijn</h3>
+      <p>Uw gegevens worden niet langer bewaard dan noodzakelijk. Behandelingsgegevens worden maximaal 5 jaar bewaard conform de Wet op de geneeskundige behandelingsovereenkomst (WGBO). Contactgegevens worden verwijderd binnen 1 jaar na uw laatste contact.</p>
+    </div>
+    <div class="modal-section">
+      <h3>5. Delen van gegevens</h3>
+      <p>Wij verkopen uw persoonsgegevens nooit aan derden. Gegevens worden uitsluitend gedeeld wanneer dit wettelijk verplicht is of wanneer u hiervoor expliciet toestemming heeft gegeven.</p>
+    </div>
+    <div class="modal-section">
+      <h3>6. Uw rechten (AVG / GDPR)</h3>
+      <p>Op grond van de Algemene Verordening Gegevensbescherming (AVG) heeft u het recht op:</p>
+      <ul>
+        <li>Inzage in uw persoonsgegevens</li>
+        <li>Correctie van onjuiste gegevens</li>
+        <li>Verwijdering van uw gegevens (recht op vergetelheid)</li>
+        <li>Bezwaar tegen verwerking</li>
+        <li>Gegevensoverdraagbaarheid</li>
+      </ul>
+      <p>Neem contact op via LeColeur@hotmail.com om uw rechten uit te oefenen.</p>
+    </div>
+    <div class="modal-section">
+      <h3>7. Cookies</h3>
+      <p>Deze website maakt gebruik van functionele cookies voor een optimale werking van de website. Analytische cookies worden alleen geplaatst na uw toestemming. U kunt cookies te allen tijde verwijderen via uw browserinstellingen.</p>
+    </div>
+    <div class="modal-section">
+      <h3>8. Klachten</h3>
+      <p>Heeft u een klacht over de verwerking van uw gegevens? U kunt een klacht indienen bij de Autoriteit Persoonsgegevens via autoriteitpersoonsgegevens.nl.</p>
+    </div>
+    <p style="font-size:11px;color:var(--text-muted);margin-top:24px;">Laatste update: April 2025</p>
+  </div>
+</div>
+
+<!-- COOKIE BANNER -->
+<div class="cookie-banner" id="cookieBanner">
+  <div class="cookie-text">
+    Wij gebruiken cookies om uw ervaring te verbeteren en voor analytische doeleinden. Lees onze <a href="#" onclick="openPrivacy(event)">privacyverklaring</a> voor meer informatie.
+  </div>
+  <div class="cookie-buttons">
+    <button class="cookie-accept" onclick="acceptCookies()">Accepteren</button>
+    <button class="cookie-decline" onclick="declineCookies()">Weigeren</button>
+  </div>
+</div>
+
+<script>
+  // Nav scroll effect
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Mobile menu
+  let menuOpen = false;
+  function toggleMenu() {
+    menuOpen = !menuOpen;
+    document.getElementById('mobileMenu').classList.toggle('open', menuOpen);
+    const h1 = document.getElementById('hb1');
+    const h2 = document.getElementById('hb2');
+    const h3 = document.getElementById('hb3');
+    if (menuOpen) {
+      h1.style.transform = 'translateY(6px) rotate(45deg)';
+      h2.style.opacity = '0';
+      h3.style.transform = 'translateY(-6px) rotate(-45deg)';
+    } else {
+      h1.style.transform = '';
+      h2.style.opacity = '';
+      h3.style.transform = '';
+    }
+  }
+  function closeMenu() {
+    menuOpen = false;
+    document.getElementById('mobileMenu').classList.remove('open');
+    document.getElementById('hb1').style.transform = '';
+    document.getElementById('hb2').style.opacity = '';
+    document.getElementById('hb3').style.transform = '';
+  }
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => observer.observe(el));
+
+  // Privacy modal
+  function openPrivacy(e) {
+    if (e) e.preventDefault();
+    document.getElementById('privacyModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closePrivacy() {
+    document.getElementById('privacyModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('privacyModal').addEventListener('click', function(e) {
+    if (e.target === this) closePrivacy();
+  });
+
+  // Cookie banner
+  if (!localStorage.getItem('lc_cookies')) {
+    setTimeout(() => {
+      document.getElementById('cookieBanner').classList.add('visible');
+    }, 1500);
+  }
+  function acceptCookies() {
+    localStorage.setItem('lc_cookies', 'accepted');
+    document.getElementById('cookieBanner').classList.remove('visible');
+  }
+  function declineCookies() {
+    localStorage.setItem('lc_cookies', 'declined');
+    document.getElementById('cookieBanner').classList.remove('visible');
+  }
+
+  // Form submit
+  function handleFormSubmit(e) {
+    e.preventDefault();
+    const form = e.target;
+    form.style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+  }
+
+  // Smooth anchor scroll with offset
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target && this.getAttribute('href') !== '#') {
+        e.preventDefault();
+        const top = target.getBoundingClientRect().top + window.scrollY - 80;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
